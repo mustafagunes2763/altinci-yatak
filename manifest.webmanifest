@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Altıncı Yatak",
+  "short_name": "Altıncı Yatak",
+  "description": "Karlı bir kış yarıyılında bir öğrenci yurdunda geçen, seslendirmeli 3D hikâye oyunu.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0e13",
+  "theme_color": "#0b0e13",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "simge/simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "simge/simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "simge/simge-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "simge/ekran-1.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Yurdun önü" },
+    { "src": "simge/ekran-2.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Oda 412" },
+    { "src": "simge/ekran-3.jpg", "sizes": "1440x900", "type": "image/jpeg", "form_factor": "wide", "label": "Yemekhane" }
+  ]
+}

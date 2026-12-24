@@ -1,0 +1,4 @@
+import {NodeIO} from '@gltf-transform/core'; import {ALL_EXTENSIONS} from '@gltf-transform/extensions'; import {meshopt,prune,dedup,weld} from '@gltf-transform/functions'; import {MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer'; import fs from 'fs';
+await MeshoptEncoder.ready; const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
+for(const n of process.argv.slice(2)){const d=await io.read(`/home/claude/work/build/${n}.glb`);for(const m of d.getRoot().listMaterials())for(const e of m.listExtensions())e.dispose();
+ await d.transform(weld(),meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16,quantizeNormal:10,quantizeTexcoord:16,quantizationVolume:'mesh'}));const o=`/home/claude/game/lvl/${n}.glb`;await io.write(o,d);console.log(n,fs.statSync(o).size>>10,'KB',d.getRoot().listNodes().map(x=>x.getName()).join())}

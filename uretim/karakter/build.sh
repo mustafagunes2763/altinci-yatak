@@ -1,0 +1,4 @@
+export ARA3D_TELEMETRY=0; cd /home/claude/work/chars; python3 cast.py >/dev/null
+declare -A A; C=idle,walk,talk_gestures,talk,sit_idle,look_around
+A[baran]=$C,phone_call,cry,lean_wall,walk_slouch; A[yusuf]=$C,sleep,texting,walk_slouch; A[kerem]=$C,laugh,texting,lean_wall; A[selim]=$C,texting; A[hasan]=$C,point; A[nermin]=$C,point; A[cevat]=$C,board_write,use_press; A[ayse]=idle,talk,talk_gestures,use_press; A[onur]=$C; A[ogr1]=idle,walk,sit_idle,texting; A[ogr2]=$C,texting; A[ogr3]=idle,walk,sit_idle,laugh
+for n in ${@:-baran kerem selim yusuf hasan nermin onur cevat ayse ogr1 ogr2 ogr3}; do npx --prefix /home/claude/tools/ara ara3d export --params $n.json --formats glb --animations ${A[$n]} --out raw 2>&1 | grep -E "triangles|rror"; rm -f proc/${n}__*; node ../tools/chproc.mjs raw/$n.glb proc/$n.glb 2>&1 | grep -v prune | cut -c1-900; cp proc/$n.glb /home/claude/game/ch/$n.glb; python3 ../chtex.py $n; done
